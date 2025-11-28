@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Math Spark — Khởi Động Bài Học Truyền Cảm Hứng</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* --- THEME: WARM & INSPIRING (Người thầy từng trải, ấm áp) --- */
+    :root {
+      --primary: #c2410c;       /* Cam cháy (Nhiệt huyết) */
+      --primary-light: #fff7ed; /* Nền cam nhạt */
+      --accent: #f59e0b;        /* Vàng (Sự sáng tạo/Tia sáng) */
+      --bg: #fdfaf6;            /* Nền giấy ấm */
+      --card-bg: #ffffff;
+      --text-main: #431407;     /* Nâu đậm */
+      --text-muted: #78350f;
+      --border: #fed7aa;
+      --radius: 16px;
+      --shadow: 0 10px 30px -10px rgba(194, 65, 12, 0.2);
+      
+      /* Màu cho các nhóm phương pháp */
+      --grp-real: #ea580c; /* Thực tế (Cam đậm) */
+      --grp-mind: #9333ea; /* Tư duy (Tím) */
+      --grp-eye: #059669;  /* Trực quan (Xanh lá) */
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif; /* Font hiện đại cho UI */
+      background: var(--bg);
+      color: var(--text-main);
+      margin: 0; padding: 0;
+      line-height: 1.6;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c2410c' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .wrap { max-width: 1200px; margin: 40px auto; padding: 0 25px; }
+
+    /* --- HEADER (Cảm giác uy tín, kinh nghiệm) --- */
+    header {
+      background: linear-gradient(135deg, #9a3412, #c2410c);
+      padding: 30px; border-radius: var(--radius); color: white;
+      display: flex; gap: 24px; align-items: center;
+      box-shadow: var(--shadow); margin-bottom: 30px;
+      border-bottom: 4px solid var(--accent);
+      position: relative; overflow: hidden;
+    }
+    /* Hiệu ứng tia sáng */
+    header::after {
+        content: ''; position: absolute; top: -50%; right: -20%; width: 300px; height: 300px;
+        background: radial-gradient(circle, rgba(245,158,11,0.4) 0%, rgba(245,158,11,0) 70%);
+        transform: rotate(45deg); pointer-events: none;
+    }
+    .logo-box {
+      width: 80px; height: 80px; background: white; color: var(--primary);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      font-family: 'Lora', serif; font-weight: 700; font-size: 32px;
+      border: 3px solid var(--accent);
+    }
+    header h1 { margin: 0; font-size: 28px; font-family: 'Lora', serif; font-weight: 600; }
+    header p { margin: 8px 0 0; opacity: 0.9; font-style: italic; font-size: 15px; }
+
+    /* --- LAYOUT --- */
+    .grid { display: grid; grid-template-columns: 1fr 500px; gap: 30px; }
+    .card { background: var(--card-bg); border-radius: var(--radius); padding: 30px; border: 1px solid var(--border); box-shadow: var(--shadow); }
+
+    /* --- FORM ELEMENTS --- */
+    label { display: block; font-weight: 700; margin: 20px 0 8px; color: var(--text-main); font-size: 14px; text-transform: uppercase; letter-spacing: 0.5px; }
+    label:first-child { margin-top: 0; }
+    
+    .template-section-title {
+      font-size: 13px; font-weight: 800; color: var(--text-muted);
+      margin: 24px 0 10px; text-transform: uppercase; letter-spacing: 1px;
+      border-bottom: 2px solid var(--border); padding-bottom: 5px;
+    }
+    
+    .template-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .tmpl {
+      padding: 12px 18px; border-radius: 30px; font-weight: 600; cursor: pointer; font-size: 14px;
+      border: 2px solid transparent; transition: all 0.2s; display: flex; align-items: center; gap: 8px;
+      background: var(--primary-light); color: var(--text-main);
+    }
+    .tmpl:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); background: white; }
+    /* Màu riêng cho nhóm */
+    .tmpl.real:hover { border-color: var(--grp-real); color: var(--grp-real); }
+    .tmpl.mind:hover { border-color: var(--grp-mind); color: var(--grp-mind); }
+    .tmpl.eye:hover { border-color: var(--grp-eye); color: var(--grp-eye); }
+
+    input[type=text], textarea, select {
+      width: 100%; background: #fff; border: 2px solid var(--border);
+      color: var(--text-main); padding: 14px; border-radius: 12px;
+      font-family: inherit; font-size: 15px; transition: 0.2s;
+    }
+    input[type=text]:focus, textarea:focus, select:focus {
+      outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-light);
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    .helper { font-size: 13px; color: var(--text-muted); margin-top: 6px; font-style: italic; }
+
+    /* --- BUTTONS --- */
+    .btn-row { display: flex; gap: 15px; margin-top: 30px; }
+    .btn {
+      flex: 1; padding: 16px; border: none; border-radius: 12px;
+      font-weight: 700; cursor: pointer; font-size: 16px;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 0 #9a3412; }
+    .btn-primary:active { transform: translateY(4px); box-shadow: none; }
+    .btn-ghost { background: white; border: 2px solid var(--primary); color: var(--primary); }
+    .btn-ghost:hover { background: var(--primary-light); }
+
+    /* --- PREVIEW --- */
+    .preview-card { background: #2d2d2d; /* Nền tối để làm nổi bật prompt */ border: none; }
+    .preview-card label { color: var(--accent); }
+    .preview-box {
+      background: #1e1e1e; color: #e2e8f0;
+      font-family: 'Consolas', monospace; padding: 20px;
+      border-radius: 12px; height: 600px; overflow-y: auto;
+      font-size: 14px; line-height: 1.7; white-space: pre-wrap;
+      border: 1px solid #444;
+    }
+    .status-bar { margin-bottom: 15px; font-size: 13px; font-weight: 700; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 8px;}
+
+    /* --- FOOTER --- */
+    footer { text-align: center; margin-top: 50px; color: var(--text-muted); font-size: 14px; border-top: 1px solid var(--border); padding-top: 20px;}
+    .expert-tip { font-family: 'Lora', serif; font-style: italic; color: var(--primary); margin-bottom: 10px; font-weight: 600; }
+
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } header { flex-direction: column; text-align: center; } }
+  </style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header>
+      <div class="logo-box">💡</div>
+      <div>
+        <h1>Math Spark — Đánh Thức Cảm Hứng Toán Học</h1>
+        <p>"20 năm kinh nghiệm cho tôi biết: Một bức ảnh gây tò mò đáng giá hơn ngàn lời giảng lý thuyết." - <strong>Thầy giáo & Người truyền cảm hứng</strong>.</p>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        
+        <label style="margin-top:0">1. CHỌN KỸ THUẬT KHỞI ĐỘNG (THE HOOK)</label>
+        
+        <div class="template-section-title" style="color: var(--grp-real);">🌍 KẾT NỐI THỰC TẾ (TẠI SAO PHẢI HỌC?)</div>
+        <div class="template-group">
+           <div class="tmpl real" onclick="applyTemplate('real_world_hidden')">🕵️ Toán học ẩn giấu (Hidden Math)</div>
+           <div class="tmpl real" onclick="applyTemplate('real_world_problem')">👷 Bài toán kỹ sư/kiến trúc</div>
+           <div class="tmpl real" onclick="applyTemplate('nature_pattern')">🌿 Vẻ đẹp tự nhiên (Patterns)</div>
+        </div>
+
+        <div class="template-section-title" style="color: var(--grp-mind);">🧠 KÍCH THÍCH TƯ DUY (GÂY TRANH LUẬN)</div>
+        <div class="template-group">
+          <div class="tmpl mind" onclick="applyTemplate('visual_puzzle')">🧩 Câu đố thị giác (Puzzle)</div>
+          <div class="tmpl mind" onclick="applyTemplate('spot_mistake')">❌ Tìm lỗi sai ngớ ngẩn</div>
+          <div class="tmpl mind" onclick="applyTemplate('which_one_out')">🤔 Cái nào khác biệt? (WODB)</div>
+          <div class="tmpl mind" onclick="applyTemplate('optical_illusion')">👁️ Ảo giác Toán học</div>
+        </div>
+
+        <div class="template-section-title" style="color: var(--grp-eye);">✨ GÂY TÒ MÒ & HÀI HƯỚC</div>
+        <div class="template-group">
+          <div class="tmpl eye" onclick="applyTemplate('mystery_box')">🎁 Chiếc hộp bí ẩn (Mystery)</div>
+          <div class="tmpl eye" onclick="applyTemplate('math_meme')">😂 Meme Toán học vui nhộn</div>
+        </div>
+
+        <hr style="border: 0; border-top: 2px dashed var(--border); margin: 30px 0;">
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+          <div>
+            <label>2. Đối tượng & Bối cảnh</label>
+            <input type="text" id="audience" value="Học sinh lớp 10 - Đầu tiết học buổi sáng" />
+          </div>
+          <div>
+            <label>3. Chủ đề bài học mới</label>
+            <input type="text" id="topic" value="Hàm số bậc hai và Ứng dụng (Parabol)" placeholder="Ví dụ: Đạo hàm, Tích phân, Xác suất..." />
+          </div>
+        </div>
+
+        <label>4. Ý tưởng "Mồi lửa" (Spark Idea) - *Quan trọng nhất*</label>
+        <textarea id="sparkIdea" placeholder="Mô tả ý tưởng hình ảnh bạn muốn dùng để dẫn nhập. Ví dụ: Hình ảnh một cây cầu treo có dây cáp hình Parabol, hoặc một cú ném bóng rổ..."></textarea>
+        <div class="helper">💡 Lời khuyên của Thầy: Hãy chọn hình ảnh gần gũi nhưng chứa đựng yếu tố bất ngờ, chưa cần tiết lộ ngay kiến thức.</div>
+        
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px;">
+          <div>
+             <label>5. Phong cách hình ảnh (Visual Style)</label>
+             <select id="style">
+               <option value="Realistic Photo">Ảnh chụp thực tế (National Geographic style)</option>
+               <option value="Cinematic">Điện ảnh, kịch tính (Cinematic lighting)</option>
+               <option value="Chalkboard Sketch">Phác thảo trên bảng đen (Cổ điển)</option>
+               <option value="Infographic">Infographic hiện đại, sạch sẽ</option>
+               <option value="3D Render stylized">3D Render cách điệu (Vui mắt)</option>
+               <option value="Mystery / Dark">Bí ẩn, ánh sáng kịch tính (Gây tò mò)</option>
+             </select>
+          </div>
+          <div>
+            <label>6. Cảm xúc mục tiêu (Target Emotion)</label>
+            <input type="text" id="emotion" value="Tò mò, ngạc nhiên, muốn biết câu trả lời ngay" />
+          </div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="genBtn">🔥 TẠO "MỒI LỬA" (GENERATE PROMPT)</button>
+          <button class="btn btn-ghost" id="resetBtn">🔄 LÀM MỚI</button>
+        </div>
+
+      </section>
+
+      <aside class="card preview-card">
+        <label>TERMINAL (PROMPT CHO GEMINI)</label>
+        <div class="status-bar">
+          <span id="triggerStatus">🔥 CHẾ ĐỘ: KHỞI ĐỘNG TRUYỀN CẢM HỨNG</span>
+        </div>
+        <textarea id="preview" class="preview-box" readonly></textarea>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="copyBtn" style="background: var(--accent); color: var(--text-main);">📋 COPY PROMPT</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="expert-tip">"Mẹo của Thầy Lực: Đừng bao giờ giải thích bức ảnh ngay. Hãy chiếu nó lên, im lặng trong 30 giây và để học sinh tự đặt câu hỏi. Đó là lúc việc học bắt đầu."</div>
+      © 2025 Thầy Vũ Tiến Lực NHC. Công cụ hỗ trợ giảng dạy truyền cảm hứng.
+    </footer>
+  </div>
+
+  <script>
+    // --- PERSONA & CONSTANTS ---
+    const teacherPersona = "Vai trò: Một giáo viên Toán xuất sắc, người truyền cảm hứng với 20 năm kinh nghiệm thực tế. Phong cách: Nhiệt huyết, sâu sắc, luôn bắt đầu bằng thực tiễn và sự tò mò thay vì lý thuyết khô khan.";
+    const triggerCommand = "**[YÊU CẦU TẠO ẢNH KHỞI ĐỘNG - GÂY TÒ MÒ]** Hãy tạo ra một hình ảnh 'mồi lửa' (spark image) có sức mạnh thị giác cao, dùng để chiếu trong 5 phút đầu giờ học nhằm thu hút sự chú ý ngay lập tức.";
+
+    // --- TEMPLATES (CÁC KỸ THUẬT KHỞI ĐỘNG) ---
+    const templates = {
+      // 1. THỰC TẾ
+      real_world_hidden: {
+        method: "Toán học ẩn giấu trong đời thực",
+        topic: "Hàm số bậc hai (Parabol)",
+        sparkIdea: "Một bức ảnh chụp các tia nước phun ra từ đài phun nước nghệ thuật, tạo thành những đường cong Parabol hoàn hảo dưới ánh nắng mặt trời. Học sinh sẽ tự hỏi: 'Tại sao nước lại rơi theo hình dáng đó?'",
+        style: "Realistic Photo (Chụp ảnh thực tế, ánh sáng đẹp)",
+        emotion: "Ngạc nhiên trước vẻ đẹp của quy luật vật lý/toán học"
+      },
+      real_world_problem: {
+        method: "Bài toán Kỹ sư/Thực tế",
+        topic: "Hệ thức lượng trong tam giác vuông (Tính góc/khoảng cách)",
+        sparkIdea: "Một kỹ sư đang đứng trước một tòa nhà chọc trời, cầm một thiết bị đo góc nhìn lên đỉnh tháp. Một bài toán thực tế cần giải quyết: 'Làm sao đo chiều cao tòa nhà mà không cần leo lên?'",
+        style: "Cinematic (Điện ảnh, kịch tính)",
+        emotion: "Thấy được sự hữu dụng của kiến thức sắp học"
+      },
+      nature_pattern: {
+        method: "Vẻ đẹp của Mẫu hình tự nhiên (Patterns in Nature)",
+        topic: "Dãy số Fibonacci hoặc Hình học Fractal",
+        sparkIdea: "Bức ảnh cận cảnh (macro) một bông hoa hướng dương hoặc một chiếc vỏ ốc anh vũ, cho thấy sự sắp xếp xoắn ốc hoàn hảo theo tỉ lệ vàng.",
+        style: "Realistic Photo (Macro, chi tiết cao)",
+        emotion: "Kinh ngạc trước sự sắp xếp kỳ diệu của tự nhiên"
+      },
+
+      // 2. TƯ DUY
+      visual_puzzle: {
+        method: "Câu đố tư duy thị giác (Visual Puzzle)",
+        topic: "Hệ phương trình hoặc Tư duy logic",
+        sparkIdea: "Một bức ảnh dạng câu đố 'Cân thăng bằng' với các quả cân hình hoa quả khác nhau (Táo, Cam, Chuối). Nhìn đơn giản nhưng cần tư duy đại số để giải.",
+        style: "3D Render stylized (Vui mắt, giống game)",
+        emotion: "Hào hứng muốn thử thách bản thân giải đố"
+      },
+      spot_mistake: {
+        method: "Tìm lỗi sai ngớ ngẩn (Critical Thinking)",
+        topic: "Các lỗi sai thường gặp khi giải phương trình/bất đẳng thức",
+        sparkIdea: "Ảnh chụp một trang vở học sinh hoặc một góc bảng đen có ghi một lời giải toán với một lỗi sai 'chí mạng' (ví dụ: chia cho 0, hoặc khai căn sai). Được khoanh tròn đỏ đầy khiêu khích.",
+        style: "Chalkboard Sketch (Phác thảo trên bảng)",
+        emotion: "Buồn cười và muốn sửa sai ngay lập tức"
+      },
+      which_one_out: {
+        method: "Cái nào khác biệt? (Which One Doesn't Belong - WODB)",
+        topic: "Phân loại hình học (Tứ giác)",
+        sparkIdea: "Một bức ảnh chia làm 4 ô, mỗi ô chứa một hình: Hình vuông, Hình chữ nhật, Hình thoi, Hình bình hành. Không có đáp án đúng duy nhất, khuyến khích học sinh tranh luận dựa trên tính chất.",
+        style: "Infographic (Sạch sẽ, tối giản)",
+        emotion: "Muốn tranh luận và bảo vệ quan điểm của mình"
+      },
+      optical_illusion: {
+        method: "Ảo giác Toán học",
+        topic: "Hình học không gian / Góc nhìn",
+        sparkIdea: "Một bức ảnh ảo giác thị giác (như tam giác Penrose hoặc các khối hình bất khả thi) khiến học sinh nghi ngờ mắt mình và phải tư duy về không gian 3D.",
+        style: "3D Render stylized (Siêu thực)",
+        emotion: "Hoang mang, tò mò tột độ"
+      },
+
+      // 3. TÒ MÒ
+      mystery_box: {
+        method: "Chiếc hộp bí ẩn (Gợi mở vấn đề)",
+        topic: "Giới thiệu chương mới (Ví dụ: Số phức)",
+        sparkIdea: "Ảnh một chiếc rương cổ bí ẩn đang hé mở, bên trong tỏa ra ánh sáng lạ và một vài ký hiệu toán học kỳ lạ bay ra (ví dụ: chữ 'i'). Gợi ý về một thế giới số mới sắp được khám phá.",
+        style: "Mystery / Dark (Ánh sáng kịch tính)",
+        emotion: "Hồi hộp, phấn khích như chuẩn bị khám phá bí mật"
+      },
+      math_meme: {
+        method: "Meme Toán học vui nhộn (Kết nối giới trẻ)",
+        topic: "Áp lực thi cử / Bài toán khó",
+        sparkIdea: "Một hình ảnh meme hài hước về nỗi khổ khi gặp bài toán hình học không gian, sử dụng các nhân vật hoạt hình nổi tiếng hoặc format meme đang viral.",
+        style: "3D Render stylized (Phong cách hoạt hình)",
+        emotion: "Vui vẻ, thư giãn trước khi vào bài học căng thẳng"
+      }
+    };
+
+    // --- DOM HELPERS ---
+    const el = (id) => document.getElementById(id);
+    const inputs = {
+      audience: el('audience'), topic: el('topic'), sparkIdea: el('sparkIdea'),
+      style: el('style'), emotion: el('emotion'), preview: el('preview')
+    };
+
+    // --- LOGIC ---
+    function applyTemplate(key) {
+      const t = templates[key];
+      if (!t) return;
+      inputs.topic.value = t.topic;
+      inputs.sparkIdea.value = t.sparkIdea;
+      inputs.emotion.value = t.emotion;
+      
+      // Match style select
+      for (let i=0; i<inputs.style.options.length; i++) {
+        if(inputs.style.options[i].value.includes(t.style.split(' (')[0])) {
+            inputs.style.selectedIndex = i; break;
+        }
+      }
+      generatePrompt(t.method);
+    }
+
+    function generatePrompt(methodName = "Khởi động sáng tạo") {
+      const { audience, topic, sparkIdea, style, emotion } = inputs;
+
+      let p = [];
+      p.push(triggerCommand);
+      p.push("");
+      p.push("--- BỐI CẢNH SƯ PHẠM (CONTEXT) ---");
+      p.push(teacherPersona);
+      p.push(`**ĐỐI TƯỢNG:** ${audience.value}`);
+      p.push(`**CHỦ ĐỀ BÀI HỌC MỚI:** ${topic.value}`);
+      p.push(`**KỸ THUẬT KHỞI ĐỘNG ÁP DỤNG:** ${methodName}`);
+      p.push(`**CẢM XÚC MỤC TIÊU:** ${emotion.value}`);
+      
+      p.push("");
+      p.push("--- Ý TƯỞNG 'MỒI LỬA' (THE SPARK IDEA) ---");
+      p.push("Hãy tạo ra một hình ảnh dựa trên mô tả sau, đảm bảo nó gây tò mò tột độ và không tiết lộ ngay đáp án/kiến thức:");
+      p.push(sparkIdea.value.trim() ? sparkIdea.value : "[Chưa có ý tưởng cụ thể - Hãy sáng tạo dựa trên chủ đề]");
+
+      p.push("");
+      p.push("--- YÊU CẦU THỊ GIÁC (VISUAL EXECUTION) ---");
+      p.push(`**PHONG CÁCH HÌNH ẢNH:** ${style.value}`);
+      p.push("**CÁC RÀNG BUỘC QUAN TRỌNG:**");
+      p.push("1. **KHÔNG TIẾT LỘ ĐÁP ÁN:** Hình ảnh phải đặt ra câu hỏi, không phải đưa ra câu trả lời. Nó là sự gợi mở.");
+      p.push("2. **TÍNH CHÂN THỰC/ẤN TƯỢNG CAO:** Nếu là ảnh chụp, phải trông như thật. Nếu là 3D/Infographic, phải cực kỳ bắt mắt và chuyên nghiệp.");
+      p.push("3. **TẬP TRUNG VÀO CHỦ THỂ:** Loại bỏ các chi tiết rườm rà gây xao nhãng. Thông điệp toán học (ẩn giấu) phải là trung tâm.");
+      p.push("4. **ÁNH SÁNG & GÓC NHÌN:** Sử dụng ánh sáng kịch tính hoặc góc nhìn lạ để làm cho sự vật bình thường trở nên phi thường và đáng suy ngẫm.");
+
+      inputs.preview.value = p.join("\n");
+    }
+
+    // --- EVENTS ---
+    document.getElementById('genBtn').addEventListener('click', () => generatePrompt());
+    document.getElementById('resetBtn').addEventListener('click', () => {
+        inputs.sparkIdea.value = ''; inputs.topic.value = '';
+        applyTemplate('real_world_hidden');
+    });
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      inputs.preview.select(); navigator.clipboard.writeText(inputs.preview.value);
+      const btn = document.getElementById('copyBtn'); btn.innerHTML = "✅ ĐÃ COPY! SẴN SÀNG TRUYỀN CẢM HỨNG!";
+      setTimeout(() => btn.innerHTML = "📋 COPY PROMPT", 2000);
+    });
+    
+    // Auto update style change
+    inputs.style.addEventListener('change', () => generatePrompt());
+
+    // Init template
+    applyTemplate('real_world_hidden');
+  </script>
+</body>
+</html>
